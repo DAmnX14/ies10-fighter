@@ -1,0 +1,582 @@
+{
+ "pantoja": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 13,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 28,
+   "bloqueo": -8,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -10,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 9,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 75
+  },
+  "especial_1": {
+   "arranque": 9,
+   "activos": 16,
+   "recuperacion": 12,
+   "total": 36,
+   "bloqueo": -12,
+   "da\u00f1o": 110
+  }
+ },
+ "parada": {
+  "golpe": {
+   "arranque": 3,
+   "activos": 4,
+   "recuperacion": 4,
+   "total": 10,
+   "bloqueo": 1,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 5,
+   "activos": 4,
+   "recuperacion": 4,
+   "total": 12,
+   "bloqueo": 2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 10,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 21,
+   "bloqueo": -4,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 3,
+   "activos": 4,
+   "recuperacion": 2,
+   "total": 8,
+   "bloqueo": 2,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": 0,
+   "da\u00f1o": 75
+  },
+  "especial_1": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "especial_2": {
+   "arranque": 4,
+   "activos": 15,
+   "recuperacion": 12,
+   "total": 30,
+   "bloqueo": -17,
+   "da\u00f1o": 60
+  }
+ },
+ "nehuen": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 13,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 28,
+   "bloqueo": -8,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -10,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 9,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 5,
+   "activos": 16,
+   "recuperacion": 16,
+   "total": 36,
+   "bloqueo": -18,
+   "da\u00f1o": 105
+  }
+ },
+ "luciano": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 10,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 21,
+   "bloqueo": -4,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": 0,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 12,
+   "total": 27,
+   "bloqueo": -7,
+   "da\u00f1o": 115
+  }
+ },
+ "angel": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 13,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 28,
+   "bloqueo": -8,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -10,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 9,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 16,
+   "total": 36,
+   "bloqueo": -14,
+   "da\u00f1o": 115
+  }
+ },
+ "facu": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 10,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 21,
+   "bloqueo": -4,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": 0,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  }
+ },
+ "pedro": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 13,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 28,
+   "bloqueo": -8,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -10,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 9,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 75
+  }
+ },
+ "emi": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 10,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 21,
+   "bloqueo": -4,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": 0,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 12,
+   "total": 27,
+   "bloqueo": -7,
+   "da\u00f1o": 115
+  }
+ },
+ "denis": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 13,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 28,
+   "bloqueo": -8,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -10,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 9,
+   "activos": 8,
+   "recuperacion": 8,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 9,
+   "activos": 12,
+   "recuperacion": 12,
+   "total": 32,
+   "bloqueo": -8,
+   "da\u00f1o": 125
+  }
+ },
+ "nico": {
+  "golpe": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 15,
+   "bloqueo": -3,
+   "da\u00f1o": 40
+  },
+  "patada": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": -2,
+   "da\u00f1o": 50
+  },
+  "golpe_fuerte": {
+   "arranque": 10,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 21,
+   "bloqueo": -4,
+   "da\u00f1o": 90
+  },
+  "patada_fuerte": {
+   "arranque": 7,
+   "activos": 9,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -4,
+   "da\u00f1o": 100
+  },
+  "golpe_agachado": {
+   "arranque": 4,
+   "activos": 6,
+   "recuperacion": 3,
+   "total": 12,
+   "bloqueo": -1,
+   "da\u00f1o": 35
+  },
+  "patada_agachado": {
+   "arranque": 7,
+   "activos": 6,
+   "recuperacion": 6,
+   "total": 18,
+   "bloqueo": 0,
+   "da\u00f1o": 75
+  },
+  "especial_2": {
+   "arranque": 4,
+   "activos": 12,
+   "recuperacion": 9,
+   "total": 24,
+   "bloqueo": -7,
+   "da\u00f1o": 110
+  }
+ }
+}

@@ -258,19 +258,24 @@ class Match:
             opp.knockdown(-opp.facing_to(att) * 8, -10)
 
     # ------------------------------------------------------------------ golpes
-    def wants_block(self, f):
+    def wants_block(self, f, attacker=None):
         inp = self.inputs.get(f.side)
         if f.state in ('block', 'cblock', 'blockstun'):
             return True
         if f.state in FREE and inp is not None and inp.held['bloquear']:
             return True
+        # estilo arcade: mantener ATRÁS (lejos del que ataca) también cubre
+        if f.state in FREE and inp is not None and attacker is not None:
+            away = 'izquierda' if attacker.x >= f.x else 'derecha'
+            if inp.held[away]:
+                return True
         return False
 
     def apply_hit(self, att, dfn, hit, px, py, force=False, proj=False):
         crouch_block = dfn.state == 'cblock' or (self.inputs.get(dfn.side) and
                                                   self.inputs[dfn.side].held['abajo'] and dfn.state in FREE)
         blocked = False
-        if not force and dfn.state != 'locked' and self.wants_block(dfn) and dfn.on_ground:
+        if not force and dfn.state != 'locked' and self.wants_block(dfn, att) and dfn.on_ground:
             h = hit.get('h', 'mid')
             if h == 'low' and not crouch_block:
                 blocked = False
@@ -503,6 +508,7 @@ class Match:
         self.round_flow()
         if self.training:
             self.training_update()
+            self.record_inputs()
         for f in (self.p1, self.p2):
             inp = inputs.get(f.side)
             f.update(inp)
@@ -844,7 +850,42 @@ class Match:
         if self.training:
             self.draw_training_panel(surf)
 
+    def record_inputs(self):
+        """Historial de entradas del jugador 1 para el visor del entrenamiento."""
+        inp = self.inputs.get(1)
+        if inp is None:
+            return
+        h = inp.held
+        f = self.p1
+        fwd = 'derecha' if f.facing > 0 else 'izquierda'
+        back = 'izquierda' if f.facing > 0 else 'derecha'
+        dx = 1 if h[fwd] else -1 if h[back] else 0
+        dy = 1 if h['abajo'] else -1 if h['arriba'] else 0
+        arrow = {(0, 0): '·', (1, 0): '→', (-1, 0): '←', (0, -1): '↑', (0, 1): '↓',
+                 (1, -1): '↑→', (-1, -1): '↑←', (1, 1): '↓→', (-1, 1): '↓←'}[(dx, dy)]   # la fuente no tiene diagonales
+        btn = ''.join(lab for k, lab in (('golpe', 'G'), ('patada', 'P'), ('especial', 'E'), ('ultimate', 'U'),
+                                         ('bloquear', 'B')) if inp.pressed[k])
+        hist = self.__dict__.setdefault('input_hist', [])
+        if hist and hist[-1][0] == arrow and not btn:
+            hist[-1][2] += 1
+        else:
+            hist.append([arrow, btn, 1])
+            del hist[:-14]
+
+    def draw_input_display(self, surf):
+        hist = getattr(self, 'input_hist', [])
+        x, y = 22, 214
+        ui.panel(surf, (x - 8, y - 8, 150, 14 * 22 + 12), (0, 0, 0, 140), C.CYAN, 1)
+        surf.blit(ui.text('ENTRADAS', 9, C.CYAN), (x, y - 2))
+        for i, (arrow, btn, n) in enumerate(reversed(hist[-13:])):
+            yy = y + 18 + i * 21
+            surf.blit(ui.text(arrow, 14, C.WHITE), (x, yy))
+            if btn:
+                surf.blit(ui.text(btn, 12, C.YELLOW), (x + 40, yy + 2))
+            surf.blit(ui.text(str(min(n, 99)), 9, (150, 150, 180)), (x + 100, yy + 4))
+
     def draw_training_panel(self, surf):
+        self.draw_input_display(surf)
         modes = ['QUIETO', 'AGACHADO', 'SALTA', 'BLOQUEA TODO', 'CPU']
         ui.panel(surf, (C.WIDTH / 2 - 250, 110, 500, 92), (0, 0, 0, 150), C.CYAN, 2)
         lines = [f'ÚLTIMO COMBO: {self.last_combo_dmg} DAÑO',

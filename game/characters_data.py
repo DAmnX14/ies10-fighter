@@ -29,7 +29,7 @@ def normals():
                                                              sfx='patada_debil')],
                        events={1: [('sfx', 'aire_debil')]}),
         'golpe_fuerte': dict(anim='golpe_fuerte', name='Golpe fuerte',
-                             hits=[H((3, 4), 'b_ha', 90, r=16, stun=22, bstun=14, kb=10, sfx='golpe_fuerte',
+                             hits=[H((3, 4), 'b_ha', 90, r=16, stun=22, bstun=8, kb=10, sfx='golpe_fuerte',
                                      fx='chispa_fuerte', stop=10)],
                              events={2: [('sfx', 'aire_fuerte'), ('voice', 'grito_1')]}),
         'patada_fuerte': dict(anim='patada_fuerte', name='Patada alta',
@@ -545,3 +545,13 @@ _u3['events'][9] = _u3['events'][9] + [('strike', 'papelitos_boca', 0, False)]
 PROJECTILES['bufanda'] = dict(fx='bufanda', speed=10, dmg=85, joint='f_ha', off=(10, 0), r=42, stun=20, kb=8,
                               life=120, sfx='golpe_fuerte', chip=0.15)
 PROJECTILES['rayo_xeneize'] = dict(PROJECTILES['rayo_notas'], fx='rayo_xeneize')
+
+
+# ====================================================================== BALANCE (medido)
+# Vida ajustada con `python tools/balance_check.py torneo` (CPU contra CPU, todos contra todos):
+# antes del ajuste las victorias iban de 18 % (Pedro) a 83 % (Nico); con estos valores quedan
+# entre ~40 y 53 %, y Nico —el jefe final— en ~60 %.
+BALANCE_HEALTH = {'pantoja': 950, 'parada': 930, 'nehuen': 1150, 'luciano': 980, 'angel': 910,
+                  'facu': 1140, 'pedro': 1500, 'emi': 980, 'denis': 1060, 'nico': 900}
+for _c, _h in BALANCE_HEALTH.items():
+    CHARACTERS[_c]['health'] = _h

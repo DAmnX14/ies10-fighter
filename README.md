@@ -61,6 +61,10 @@ También funciona en Linux y macOS con los mismos pasos.
 | Bloqueo alto / bajo        | Bloquear  /  ↓ + Bloquear             |
 
 - Las barridas sólo se bloquean **agachado**; las patadas aéreas sólo **de pie**.
+- **Bloquear también se hace manteniendo ATRÁS** (alejándote del rival), como en los arcades;
+  agachado y atrás cubre los golpes bajos. El botón BLOQUEAR sigue funcionando igual.
+- Un golpe apretado justo antes de que termine el anterior **sale apenas termina** (búfer de 10 cuadros).
+- El **golpe fuerte** bloqueado deja al que lo tiró expuesto un instante: se puede castigar.
 - **ESC** o **P**: pausa (continuar, lista de movimientos, salir).
 - **F11**: pantalla completa.
 - **F9** (durante la pelea): **modo debug**. Muestra hurtbox (verde), hitboxes activas (rojo),
@@ -98,7 +102,7 @@ Los botones del mando también se reasignan en **OPCIONES → CONTROLES JUGADOR 
 | Menú                          | Descripción |
 |-------------------------------|-------------|
 | **JUGAR → 1 JUGADOR VS CPU**  | Elegís tu luchador y el rival; combate rápido contra la computadora. |
-| **JUGAR → ENTRENAMIENTO**     | Vida que se regenera y barra de ultimate infinita. **F1** cambia el comportamiento del rival (quieto / agachado / salta / bloquea todo / CPU), **F2** muestra las hitboxes, **F3** reinicia posiciones. |
+| **JUGAR → ENTRENAMIENTO**     | Vida que se regenera y barra de ultimate infinita. **muestra tus entradas** (flechas y botones, con cuántos cuadros duró cada una), **F1** cambia el comportamiento del rival (quieto / agachado / salta / bloquea todo / CPU), **F2** muestra las hitboxes, **F3** reinicia posiciones. |
 | **MODO ARCADE**               | Enfrentás a 5 luchadores al azar con dificultad creciente y, al final, a **NICO, el jefe de ArceTech**, en la plaza. Hay pantalla de “¿Continuar?” y final propio para cada personaje. |
 | **VERSUS**                    | Dos jugadores en el mismo teclado, con mandos o mezclando teclado y mando. En la pantalla «VS» se elige el escenario con ← →. |
 | **PERSONAJES**                | Galería: todas las animaciones de cada luchador, estadísticas y lista de movimientos. |
@@ -273,6 +277,14 @@ Todos los luchadores se dibujan con el mismo sistema (`game/render.py`):
 - **Perfil por luchador** (`FighterProfile`): escala, offsets, ancla, tamaño de referencia,
   empuje, márgenes de la hurtbox y velocidad de animación; se ajusta sin tocar código en
   `config.FIGHTER_PROFILES`.
+
+### Balance (datos, no opiniones)
+
+`python tools/balance_check.py frames` calcula el *frame data* de cada golpe (arranque, cuadros
+activos, recuperación y ventaja al ser bloqueado) y lo guarda en `documentation/frame_data.json`.
+`python tools/balance_check.py torneo 6` hace pelear a todos contra todos (CPU contra CPU, sin
+dibujar, ~2 minutos) y muestra el % de victorias de cada luchador. La vida de cada personaje
+está ajustada con ese torneo para que todos ganen entre ~40 y 60 % (Nico, el jefe, un poco más).
 
 ### Regenerar recursos (opcional)
 

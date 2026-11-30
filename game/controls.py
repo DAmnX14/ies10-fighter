@@ -3,6 +3,9 @@ import pygame
 import config as C
 
 
+BUFFER_TICKS = 10      # ~1/6 s: una pulsación hecha justo antes de que termine un golpe sale al terminar
+
+
 class InputState:
     """Estado lógico de un jugador en un tick (teclado o IA)."""
 
@@ -16,7 +19,7 @@ class InputState:
             p = new_held[a] and not self.held[a]
             self.pressed[a] = p
             if p:
-                self.buffer[a] = 6
+                self.buffer[a] = BUFFER_TICKS
             elif self.buffer[a] > 0:
                 self.buffer[a] -= 1
             self.held[a] = new_held[a]
