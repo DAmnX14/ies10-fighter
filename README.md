@@ -143,6 +143,22 @@ agotado, empate, “¡Perfecto!”, contador de combos y pantalla **«PANTOJA WI
 | Emi | **Avión de papel** (proyectil) | **Mochilazo** (uppercut) | **Prueba sorpresa**: combo de 6 golpes | **Tabla del nueve**: lluvia de números sobre el rival | — |
 | Denis | **Pelotazo** (pelota de fútbol) | **Banda roja** (embestida que derriba) | **El Monumental ruge**: la hinchada hace temblar el piso | **Golazo de media cancha**: patea una pelota gigante | — |
 
+### Placa VS antes de cada pelea
+
+Antes de **cada** combate (Versus, VS CPU, Entrenamiento, Arcade y también la Revancha) aparece
+la placa de versus al estilo de los arcades de los 90 (`screens/versus.py`):
+
+1. Suena un **redoble de tambor** que va creciendo (`vs_redoble`).
+2. Entra el retrato del **jugador 1** desde la izquierda, con marco dorado, su placa de nombre
+   y apodo; el locutor dice su nombre. Después entra el **jugador 2** (o la **CPU**) desde la derecha.
+3. Cae el **«VS»**: golpe con platillo y metales (`vs_impacto`), destello blanco, temblor de
+   pantalla, onda expansiva, chispas y rayos girando; el locutor dice **«¡versus!»** (`loc_versus`)
+   y luego el nombre del rival. Aparecen las frases de los dos.
+4. Abajo se ve el **escenario** con una miniatura; en Versus / VS CPU / Entrenamiento se cambia con ← →.
+
+El primer ENTER / botón adelanta la placa hasta el «VS»; el segundo arranca la pelea (sola, a los ~4 s).
+Los sonidos se generan con `python tools/build_audio_v2.py vs`.
+
 ### Encuentros antes de pelear
 
 Antes de la primera ronda, algunas parejas tienen su propia escena (se saltea con ACEPTAR / START):

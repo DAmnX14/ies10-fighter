@@ -47,8 +47,9 @@ class ResultScreen(Scene):
                 return
             g = self.game
             if it == 'REVANCHA':
-                from screens.versus import start_fight
-                start_fight(g, self.c1, self.c2, self.mode, self.difficulty)
+                from screens.versus import VersusScreen
+                c1, c2, mode, diff = self.c1, self.c2, self.mode, self.difficulty
+                g.change(lambda: VersusScreen(g, c1, c2, mode, difficulty=diff))
             elif it == 'ELEGIR PERSONAJES':
                 from screens.character_select import CharacterSelect
                 g.change(lambda: CharacterSelect(g, self.mode))

@@ -167,3 +167,10 @@ Las ilustraciones de Angel, Facu, Pedro, Emi y Denis se reemplazaron en la versi
 
 - Música nueva: `musica_gloriosa` y `musica_patio` (síntesis FM original, `python tools/build_audio_v2.py musica_gloriosa musica_patio`).
 - Los fondos `assets/backgrounds/la_gloriosa.jpg` y `el_patio.jpg` fueron provistos por el autor del proyecto.
+
+## Versión 1.13
+
+- Placa VS: `vs_redoble` (redoble de tambor que crece, con platillo al revés) y `vs_impacto`
+  (bombo grave, latigazo metálico, campanas y acorde de metales FM), sintetizados desde cero;
+  `loc_versus` (locutor, espeak-ng con el mismo tratamiento que el resto de las voces).
+  Se regeneran con `python tools/build_audio_v2.py vs`.

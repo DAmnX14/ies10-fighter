@@ -394,6 +394,41 @@ def song_select():
     return master(stereo((lead_s, -.2), (bass, 0), (arp, .35), (dr, 0)))
 
 
+def sfx_vs():
+    """Sonidos de la placa VS: redoble que crece, golpe del «VS» y voz del locutor."""
+    S = {}
+    # redoble de tambor que acelera y crece (1 s), con un platillo al revés de fondo
+    d = 1.05; n = int(SR * d)
+    out = np.zeros(n)
+    tt = 0.0; k = 0
+    while tt < d - 0.03:
+        gap = 0.085 * (1 - 0.75 * tt / d)
+        m = int(SR * 0.09)
+        i0 = int(tt * SR)
+        hit = (highpass(noise(m), 900) * 0.7 + sweep(240, 170, 0.09, 'tri') * 0.6) * expdec(m, 0.025)
+        amp = 0.35 + 0.65 * (tt / d)
+        seg = out[i0:i0 + m]
+        seg += hit[:len(seg)] * amp
+        tt += gap; k += 1
+    rev = highpass(noise(n), 3500) * np.linspace(0, 1, n) ** 2.5 * 0.6
+    S['vs_redoble'] = norm(reverb(out + rev, .2, .05), .8)
+    # golpe del VS: bombo grave + latigazo metálico + cola con reverberación
+    d = 1.6; n = int(SR * d)
+    boom = sweep(130, 32, d, 'sine', .35) * expdec(n, .35) * 1.6
+    crack = highpass(noise(n), 2000) * expdec(n, .03) * 1.0
+    ring = sum(np.sin(2 * np.pi * f * t_(d)) * expdec(n, dd) * a for f, dd, a in
+               [(196, .5, .5), (392, .35, .35), (587, .25, .25), (784, .2, .2)])
+    stab = sum(fm_line([(nt, 6)], 140, 'brass', .25) for nt in ('A3', 'C#4', 'E4', 'A4'))
+    stab = np.pad(stab, (0, max(0, n - len(stab))))[:n]
+    S['vs_impacto'] = norm(reverb(softclip(boom + crack + ring * .6 + stab * .8, 2.2), .35, .1), .95)
+    try:
+        v = B.Voice()
+        S['loc_versus'] = B.announcer(v.say('versus', voice='es-419+m3', pitch=28, rate=120, rng_=60))
+    except Exception as ex:  # pragma: no cover
+        print('sin espeak para loc_versus:', ex)
+    return S
+
+
 def main():
     os.makedirs(B.SND, exist_ok=True); os.makedirs(MUS, exist_ok=True)
     only = sys.argv[1:]
@@ -401,6 +436,10 @@ def main():
         print('efectos...', flush=True)
         for k, x in sfx().items():
             save(k, x)
+    if only == ['vs']:
+        for k, x in sfx_vs().items():
+            save(k, x)
+        return
     if only == ['nehuen']:
         for k, x in nehuen_voices().items():
             save(k, x)
